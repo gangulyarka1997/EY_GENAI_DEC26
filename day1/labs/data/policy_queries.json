@@ -1,0 +1,8 @@
+[
+ {"id": "P1", "query": "I lost my card again this year, will I have to pay for the new one?", "key": "three hundred rupees"},
+ {"id": "P2", "query": "How quickly do I get my money back if someone misuses my card?", "key": "temporary credit within ten working days"},
+ {"id": "P3", "query": "Why can I only send a small amount to the person I just added as payee?", "key": "cooling-off safeguard"},
+ {"id": "P4", "query": "My father passed away and there is no nominee. What paperwork is needed?", "key": "succession certificate"},
+ {"id": "P5", "query": "Can I pay back part of my personal loan early without a fee?", "key": "twenty-five percent of the principal"},
+ {"id": "P6", "query": "My card stopped working when I went to Dubai. Why?", "key": "enable international usage"}
+]

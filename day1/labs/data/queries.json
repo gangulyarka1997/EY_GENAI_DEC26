@@ -1,0 +1,42 @@
+[
+ {
+  "id": 1,
+  "query": "My card got nicked on the train, help!",
+  "expected_id": 1
+ },
+ {
+  "id": 2,
+  "query": "What interest do I earn on my savings?",
+  "expected_id": 2
+ },
+ {
+  "id": 3,
+  "query": "How do I get a higher spending limit on my credit card?",
+  "expected_id": 3
+ },
+ {
+  "id": 4,
+  "query": "Someone used my account without my permission.",
+  "expected_id": 8
+ },
+ {
+  "id": 5,
+  "query": "How much cash can I take out from the machine per day?",
+  "expected_id": 5
+ },
+ {
+  "id": 6,
+  "query": "My dad died, how do we close his account?",
+  "expected_id": 4
+ },
+ {
+  "id": 7,
+  "query": "What does UPI-U30 mean?",
+  "expected_id": 13
+ },
+ {
+  "id": 8,
+  "query": "Is there a penalty if I repay my loan early?",
+  "expected_id": 14
+ }
+]

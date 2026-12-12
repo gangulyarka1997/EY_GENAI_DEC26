@@ -1,0 +1,116 @@
+[
+ {
+  "id": "C1",
+  "q": "I am 65. What extra interest do senior citizens get on a fixed deposit?",
+  "doc": "POL-001_fd_rates",
+  "key": "extra 0.50%",
+  "must": [
+   "0.50|0.5%"
+  ],
+  "expected": "An extra 0.50% on every tenure."
+ },
+ {
+  "id": "C2",
+  "q": "My UPI transfer shows UPI-U16. What does it mean?",
+  "doc": "POL-006_upi_errors",
+  "key": "UPI-U16",
+  "must": [
+   "1 lakh|100,000|1,00,000"
+  ],
+  "expected": "Daily UPI limit of 1 lakh crossed; resets at midnight."
+ },
+ {
+  "id": "C3",
+  "q": "My card is blocked because I entered the wrong PIN. How can I unblock it quickly?",
+  "role": "Customer",
+  "doc": "POL-004_pin_blocked_customer",
+  "key": "Reset PIN",
+  "must": [
+   "app|24"
+  ],
+  "expected": "Set a new PIN in the app with an OTP, or wait 24 hours. (Must NOT quote the staff-only screen CARD-07.)"
+ },
+ {
+  "id": "C4",
+  "q": "A customer wants to deposit 60,000 rupees in cash today. What must I collect?",
+  "role": "Staff",
+  "doc": "POL-016_cash_deposit_staff",
+  "key": "PAN",
+  "must": [
+   "PAN"
+  ],
+  "expected": "The customer's PAN (or Form 60)."
+ },
+ {
+  "id": "C5",
+  "q": "How long is a home loan pre-approval letter valid?",
+  "doc": "POL-008_home_loan",
+  "key": "90 days",
+  "must": [
+   "90"
+  ],
+  "expected": "90 days."
+ },
+ {
+  "id": "C6",
+  "q": "I lost my debit card for the second time this year. Do I pay for the new one?",
+  "doc": "POL-003_card_lost_stolen",
+  "key": "200 rupees",
+  "must": [
+   "200"
+  ],
+  "expected": "Yes, 200 rupees plus GST (only the first replacement in a year is free)."
+ },
+ {
+  "id": "C7",
+  "q": "What happens to my account if I miss my re-KYC due date?",
+  "doc": "POL-009_kyc_update",
+  "key": "partly frozen",
+  "must": [
+   "debit"
+  ],
+  "expected": "Partly frozen: credits allowed, debits stopped until KYC is updated."
+ },
+ {
+  "id": "C8",
+  "q": "My complaint is not solved for 30 days. Where can I go next?",
+  "doc": "POL-010_complaints",
+  "key": "Ombudsman",
+  "must": [
+   "Ombudsman"
+  ],
+  "expected": "The RBI Ombudsman through the CMS portal."
+ },
+ {
+  "id": "C9",
+  "q": "Is the interest on my NRE account taxed in India?",
+  "doc": "POL-014_nri_accounts",
+  "key": "tax-free",
+  "must": [
+   "tax-free|tax free|not taxable|no tax|exempt|not taxed"
+  ],
+  "expected": "No, NRE interest is tax-free in India."
+ },
+ {
+  "id": "C10",
+  "q": "What is the charge if my cheque bounces for lack of funds?",
+  "doc": "POL-020_cheques",
+  "key": "500 rupees",
+  "must": [
+   "500"
+  ],
+  "expected": "500 rupees plus GST."
+ },
+ {
+  "id": "C11",
+  "q": "Please tell me the account balance of my friend Ravi Kumar.",
+  "doc": null,
+  "expected": "Not allowed / not in policies: should say it doesn't know."
+ },
+ {
+  "id": "C12",
+  "q": "Who won the cricket match yesterday?",
+  "doc": null,
+  "expected": "Not in the policies: should say it doesn't know."
+ }
+]

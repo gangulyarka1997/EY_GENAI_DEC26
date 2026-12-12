@@ -1,0 +1,66 @@
+[
+ {
+  "id": "E1",
+  "sender": "Priya Nair",
+  "text": "Hi, there is a debit of Rs 48,500 on my credit card at an online electronics store last night. I did not make this purchase and my card is with me. Please block it urgently!",
+  "category": "fraud",
+  "product": "credit_card",
+  "priority": "high"
+ },
+ {
+  "id": "E2",
+  "sender": "Rahul Mehta",
+  "text": "I have been charged 590 rupees for not keeping minimum balance in my savings account. I was abroad for 2 months. Can this be reversed?",
+  "category": "charges_dispute",
+  "product": "savings_account",
+  "priority": "medium"
+ },
+ {
+  "id": "E3",
+  "sender": "Ananya Iyer",
+  "text": "I want to close my personal loan early. I have paid 14 EMIs. What will it cost me and what is the process?",
+  "category": "service_request",
+  "product": "personal_loan",
+  "priority": "low"
+ },
+ {
+  "id": "E4",
+  "sender": "Vikram Shah",
+  "text": "Third time this week your mobile app crashed while I was paying my electricity bill. Very poor service. I am thinking of moving my salary account.",
+  "category": "complaint",
+  "product": "mobile_app",
+  "priority": "medium"
+ },
+ {
+  "id": "E5",
+  "sender": "Meera Pillai",
+  "text": "Someone called me saying they are from Meridian KYC team and asked for the OTP I received. I gave it and now 25,000 is gone from my account!",
+  "category": "fraud",
+  "product": "savings_account",
+  "priority": "high"
+ },
+ {
+  "id": "E6",
+  "sender": "Arjun Rao",
+  "text": "Please update my registered mobile number. My old SIM is lost. I can visit the Adyar branch on Saturday.",
+  "category": "service_request",
+  "product": "savings_account",
+  "priority": "low"
+ },
+ {
+  "id": "E7",
+  "sender": "Sneha Kulkarni",
+  "text": "My home loan EMI was debited twice this month (2 x 38,200). Please refund the extra amount immediately, I have other payments due.",
+  "category": "charges_dispute",
+  "product": "home_loan",
+  "priority": "high"
+ },
+ {
+  "id": "E8",
+  "sender": "Karthik S",
+  "text": "The ATM at T Nagar did not give cash but my account shows 10,000 debited. Transaction time 7:42 pm on 3rd December.",
+  "category": "charges_dispute",
+  "product": "debit_card",
+  "priority": "high"
+ }
+]

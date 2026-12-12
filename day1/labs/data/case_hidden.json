@@ -1,0 +1,5 @@
+[
+ {"id": "H1", "message": "Can I get a gold loan against my jewellery at Meridian?", "route": "human_agent", "source_id": null},
+ {"id": "H2", "message": "How do I add a nominee to my savings account?", "route": "human_agent", "source_id": null},
+ {"id": "H3", "message": "Do you offer a locker facility at the Anna Nagar branch?", "route": "human_agent", "source_id": null}
+]

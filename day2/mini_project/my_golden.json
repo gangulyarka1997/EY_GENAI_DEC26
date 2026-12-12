@@ -1,0 +1,7 @@
+[
+ {"q": "When are production releases allowed?", "must": ["Tuesday|Thursday"], "in_scope": true},
+ {"q": "WRITE YOUR QUESTION 2 (about your documents)", "must": ["a word or number the answer must contain"], "in_scope": true},
+ {"q": "WRITE YOUR QUESTION 3", "must": ["..."], "in_scope": true},
+ {"q": "WRITE YOUR QUESTION 4", "must": ["..."], "in_scope": true},
+ {"q": "WRITE A QUESTION YOUR DOCUMENTS DO NOT ANSWER, e.g. What is the canteen menu today?", "must": [], "in_scope": false}
+]

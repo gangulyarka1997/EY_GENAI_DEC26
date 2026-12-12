@@ -1,0 +1,6 @@
+[
+  {"id": "S1", "message": "Rs 12,500 was debited twice from my savings account for the same electricity bill. Please refund one of them.", "expected": {"amount": 12500, "requires_human": true}},
+  {"id": "S2", "message": "Which documents do I need to open a savings account for my daughter?", "expected": {"amount": null, "requires_human": false}},
+  {"id": "S3", "message": "Somebody withdrew $800 from my account at an ATM in another city last night. I still have my card with me!", "expected": {"amount": 800, "requires_human": true}},
+  {"id": "S4", "message": "What is the annual fee on the Meridian Gold credit card?", "expected": {"amount": null, "requires_human": false}}
+]

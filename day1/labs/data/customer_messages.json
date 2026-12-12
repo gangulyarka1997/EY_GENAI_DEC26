@@ -1,0 +1,12 @@
+[
+  {"id": 1, "message": "Hi, this is Priya Nair. My debit card was declined twice today even though I have money in my account. Urgent, I need to pay rent this afternoon.", "expected": {"account_type": "debit_card", "intent": "card_issue"}},
+  {"id": 2, "message": "I noticed a transaction on my credit card statement for $340 that I did not make. Please look into this immediately. - Rahul", "expected": {"account_type": "credit_card", "intent": "fraud_report"}},
+  {"id": 3, "message": "Can you tell me what documents I need to apply for a personal loan of around 5 lakhs?", "expected": {"account_type": "personal_loan", "intent": "loan_inquiry"}},
+  {"id": 4, "message": "I've been trying to log into my savings account app for two days and it keeps saying invalid password even after I reset it. Ananya here.", "expected": {"account_type": "savings_account", "intent": "account_access"}},
+  {"id": 5, "message": "What are the current interest rates for a 20-year home loan?", "expected": {"account_type": "mortgage", "intent": "loan_inquiry"}},
+  {"id": 6, "message": "Your customer service kept me on hold for 45 minutes yesterday and then the call dropped. I'm extremely unhappy. Regards, Vikram Shah", "expected": {"account_type": "unknown", "intent": "complaint"}},
+  {"id": 7, "message": "I want to increase the credit limit on my Meridian Platinum credit card, is that something I can request online?", "expected": {"account_type": "credit_card", "intent": "general_question"}},
+  {"id": 8, "message": "My mother passed away last month and had a savings account with you. What is the process to close the account?", "expected": {"account_type": "savings_account", "intent": "general_question"}},
+  {"id": 9, "message": "Someone called claiming to be from Meridian Bank asking for my debit card PIN. I didn't give it but wanted to report this.", "expected": {"account_type": "debit_card", "intent": "fraud_report"}},
+  {"id": 10, "message": "Just wanted to check my savings account balance and recent transactions from last week. Thanks, Meera", "expected": {"account_type": "savings_account", "intent": "account_access"}}
+]

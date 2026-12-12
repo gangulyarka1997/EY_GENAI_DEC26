@@ -1,0 +1,5 @@
+# keep Linux line endings for the lab VMs
+* text=auto eol=lf
+*.docx binary
+*.xlsx binary
+*.zip binary
