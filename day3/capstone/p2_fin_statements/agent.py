@@ -97,8 +97,12 @@ def ratio_value(co, ratio, year):
         return g("total debt") / g("equity"), f"Total Debt {fmt(g('total debt'))} / Equity {fmt(g('equity'))}"
     if ratio == "net_margin":
         return g("net profit") / g("revenue") * 100, f"Net Profit {fmt(g('net profit'))} / Revenue {fmt(g('revenue'))} x 100 (%)"
-    # ✏️ TODO 1: add "interest_coverage" = EBITDA / Interest (how many times profit covers interest).
-    #    Copy the pattern of the lines above. Below 2.0 is a red flag for a lender.
+    if ratio == "interest_coverage":
+        ebitda = g("ebitda")
+        interest = g("interest")
+        if ebitda is None or interest is None or interest == 0:
+            return None, "Interest coverage requires EBITDA and a non-zero Interest figure"
+        return ebitda / interest, f"EBITDA {fmt(ebitda)} / Interest {fmt(interest)}"
     return None, f"ratio '{ratio}' is not implemented yet"
 
 
@@ -131,9 +135,27 @@ def search_notes(company: str, query: str) -> str:
     return "\n".join(f"[{n['id']}] {n['text']}" for n in hits) or "No notes found."
 
 
-# ★ BONUS: write a tool compare_companies(ratios: list[str], year: str) -> str that returns a small
-#   markdown table with both companies side by side (use ratio_value), and add it to NUMBER_TOOLS.
-NUMBER_TOOLS = [get_figure, compute_ratio, trend]      # the numbers analyst's tools
+@tool
+def compare_companies(ratios: list[str], year: str) -> str:
+    """Compare financial ratios for KAVERI and SAHYADRI. Returns a markdown table for the requested ratios and year."""
+    year = year.upper()
+    lines = ["| Ratio | KAVERI | SAHYADRI |", "|---|---:|---:|"]
+    for ratio in ratios:
+        values = []
+        for company in ("KAVERI", "SAHYADRI"):
+            value, _ = ratio_value(company, ratio, year)
+            if value is None:
+                values.append("N/A")
+            elif ratio == "net_margin":
+                values.append(f"{value:.2f}%")
+            else:
+                values.append(f"{value:.2f}")
+        lines.append(f"| {ratio} | {values[0]} | {values[1]} |")
+    lines.append(f"[R:BOTH:{year}]")
+    return "\n".join(lines)
+
+
+NUMBER_TOOLS = [get_figure, compute_ratio, trend, compare_companies]      # the numbers analyst's tools
 NOTE_TOOLS = [search_notes]                            # the notes reader's tools
 TOOLS = NUMBER_TOOLS + NOTE_TOOLS
 
@@ -189,13 +211,14 @@ SPECIALIST_RULES = ("\nAfter every figure, copy its source tag from the tool res
                     "Reply to the supervisor in at most 5 short lines.")
 NUMBERS_AGENT = create_agent(chat_model(max_tokens=350), tools=NUMBER_TOOLS, system_prompt=(
     "You are the NUMBERS ANALYST in a credit team. Get figures with get_figure, ratios with compute_ratio and "
-    "changes over years with trend. Never calculate in your head." + SPECIALIST_RULES))
+    "changes over years with trend. For side-by-side company comparisons, use compare_companies. "
+    "Never calculate in your head." + SPECIALIST_RULES))
 NOTES_AGENT = create_agent(chat_model(max_tokens=350), tools=NOTE_TOOLS, system_prompt=(
     "You are the NOTES READER in a credit team. Read the annual report notes with search_notes: auditor's report, "
     "loan covenants, related party transactions, management discussion. Report risks in plain words." + SPECIALIST_RULES))
 
 TEAM = {  # the supervisor only knows these, by their descriptions
-    "numbers": "figures, ratios (current ratio, debt to equity, net margin, interest coverage) and trends from the statements",
+    "numbers": "figures, ratios (current ratio, debt to equity, net margin, interest coverage), trends, and side-by-side company comparisons from the statements",
     "notes": "the annual report text: auditor's remarks, loan covenants, related parties, management discussion",
 }
 AGENTS = {"numbers": NUMBERS_AGENT, "notes": NOTES_AGENT}
@@ -249,7 +272,23 @@ def guard_check(answer: str, s: KitState) -> list[str]:
     ✏️ TODO 3: every number in the answer must appear in the evidence (tool results) or the facts.
        Use numbers_in(answer) and numbers_in(" ".join(s.get("evidence", [])) + str(s.get("facts", ""))).
        Allow a small rounding difference (1%). Return e.g. ["number not in the statements: 1540"]."""
-    return []
+    known = numbers_in(
+        " ".join(s.get("evidence", []))
+        + " "
+        + str(s.get("facts", ""))
+        + " "
+        + s.get("request", "")
+    )
+    problems = []
+    checked = set()
+    for number in numbers_in(answer):
+        if number in checked or number <= 31 or 2000 <= number <= 2100:
+            continue
+        checked.add(number)
+        if not any(abs(number - known_number) <= abs(number) * 0.01 for known_number in known):
+            label = str(int(number)) if number.is_integer() else str(number)
+            problems.append(f"number not in the statements: {label}")
+    return problems
 
 
 guardrail = make_guardrail(guard_check)
@@ -259,7 +298,7 @@ guardrail = make_guardrail(guard_check)
 def needs_review(s: KitState) -> bool:
     """✏️ TODO 2: a red-flag report (intent task == "red_flags") goes to a senior credit analyst before it is shared.
     (Answers with guardrail flags always go to review — kitbase does that for you.)"""
-    return False
+    return s["intent"].get("task") == "red_flags"
 
 
 def bonus_outputs(s: KitState) -> dict:
